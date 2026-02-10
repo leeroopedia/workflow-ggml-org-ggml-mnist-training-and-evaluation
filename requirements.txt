@@ -1,0 +1,15 @@
+# Core dependencies
+numpy>=1.24.0
+gguf>=0.6.0
+
+# PyTorch training (for mnist-fc architecture)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# TensorFlow training (for mnist-cnn architecture)
+# Install one of the following depending on your platform:
+# tensorflow>=2.13.0          # CPU/GPU
+# tensorflow-cpu>=2.13.0      # CPU only
+
+# Optional: configuration management
+pyyaml>=6.0

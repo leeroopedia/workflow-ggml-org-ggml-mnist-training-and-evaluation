@@ -1,0 +1,48 @@
+# Default configuration for MNIST Training and Evaluation workflow.
+#
+# These defaults match the GGML C implementation constants defined in
+# examples/mnist/mnist-common.h
+
+# Data parameters
+data:
+  train_samples: 60000        # MNIST_NTRAIN
+  test_samples: 10000         # MNIST_NTEST
+  image_height: 28            # MNIST_HW
+  image_width: 28             # MNIST_HW
+  input_size: 784             # MNIST_NINPUT = 28*28
+  num_classes: 10             # MNIST_NCLASSES
+  data_dir: "data/MNIST/raw"
+
+# Model architecture
+model:
+  # Architecture: "mnist-fc" (fully connected) or "mnist-cnn" (convolutional)
+  arch: "mnist-fc"
+
+  # FC-specific parameters
+  fc:
+    hidden_size: 500          # MNIST_NHIDDEN
+
+  # CNN-specific parameters
+  cnn:
+    channels_base: 8          # MNIST_CNN_NCB
+    # Conv1: (1, NCB, 3, 3) -> Conv2: (NCB, NCB*2, 3, 3) -> Dense: (7*7*NCB*2, 10)
+
+# Training parameters
+training:
+  num_epochs: 30
+  batch_size_logical: 1000    # MNIST_NBATCH_LOGICAL - for gradient accumulation
+  batch_size_physical: 500    # MNIST_NBATCH_PHYSICAL - actual batch processed at once
+  learning_rate: 0.001        # AdamW default alpha
+  optimizer: "adamw"
+  loss: "cross_entropy"       # GGML_OPT_LOSS_TYPE_CROSS_ENTROPY
+  validation_split: 0.05      # Fraction of training data for validation
+
+# Evaluation parameters
+evaluation:
+  print_sample: true          # Display a random test image and prediction
+  batch_size: 500             # MNIST_NBATCH_PHYSICAL
+
+# Output paths
+output:
+  model_dir: "models"
+  # Model files will be named: {arch}-f32.gguf
